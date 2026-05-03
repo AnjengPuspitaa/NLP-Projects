@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <title>NLP Search Engine</title>
+  </head>
+
+  <body>
+    <h2>Search Engine TF-IDF</h2>
+
+    <!-- FORM SEARCH -->
+    <form method="POST" action="/search">
+      <input type="text" name="query" placeholder="Masukkan kata pencarian" />
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- HASIL SEARCH -->
+    {% if results %}
+    <h3>Hasil untuk: {{ query }}</h3>
+
+    <ul>
+      {% for doc, score in results %}
+      <li><b>{{ doc }}</b> - score: {{ score }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <hr />
+
+    <!-- INVERTED INDEX SECTION -->
+    <h3>Inverted Index</h3>
+
+    {% if inverted_index %}
+    <ul>
+      {% for word, docs in inverted_index.items() %}
+      <li><b>{{ word }}</b> → {{ docs }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </body>
+</html>

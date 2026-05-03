@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Word Vector Representation</title>
+  </head>
+  <body>
+    <h2>Word Vector (TF-IDF)</h2>
+
+    <form method="POST" action="/vector">
+      <label>Pilih Dokumen (0 - 3):</label>
+      <input type="number" name="doc_id" min="0" max="3" />
+      <button type="submit">Show Vector</button>
+    </form>
+
+    <hr />
+
+    {% if result %}
+    <h3>Hasil Vektor Dokumen {{ doc_id }}</h3>
+
+    <table border="1">
+      <tr>
+        <th>Word</th>
+        <th>TF-IDF Value</th>
+      </tr>
+
+      {% for word, value in result %}
+      <tr>
+        <td>{{ word }}</td>
+        <td>{{ value }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </body>
+</html>
